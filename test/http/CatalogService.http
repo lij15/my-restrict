@@ -1,0 +1,143 @@
+@server=http://localhost:4004
+@username=alice
+@password=alice123
+
+
+### Books
+# @name Books_GET
+GET {{server}}/odata/v4/catalog/Books
+Authorization: Basic {{username}}:{{password}}
+
+
+### Books
+# @name Books_POST
+POST {{server}}/odata/v4/catalog/Books
+Content-Type: application/json
+Authorization: Basic manager:manager123
+
+{
+  # "ID": "16735652-f31d-473e-ad95-1bfe6ef64a1b",
+  "title": "title-16735652",
+  "price": 2887192.87,
+  "stock": 11
+  # "createdAt": "2002-02-28T15:00:00.000Z",
+  # "createdBy": "createdBy.9ypb8@example.com",
+  # "modifiedAt": "2019-10-11T15:00:00.000Z",
+  # "modifiedBy": "modifiedBy.9ypb8@example.org"
+}
+
+
+### Books
+# @name Books_POST
+POST {{server}}/odata/v4/catalog/Books
+Content-Type: application/json
+Authorization: Basic admin:admin123
+
+{
+  # "ID": "16735652-f31d-473e-ad95-1bfe6ef64a1b",
+  "title": "title-16735652",
+  "price": 2887192.87,
+  "stock": 11
+  # "createdAt": "2002-02-28T15:00:00.000Z",
+  # "createdBy": "createdBy.9ypb8@example.com",
+  # "modifiedAt": "2019-10-11T15:00:00.000Z",
+  # "modifiedBy": "modifiedBy.9ypb8@example.org"
+}
+
+
+### Books
+# @name Books_PATCH
+PATCH {{server}}/odata/v4/catalog/Books/b0000001-0000-0000-0000-000000000001
+Content-Type: application/json
+Authorization: Basic admin:admin123
+
+{
+  # "ID": "16735652-f31d-473e-ad95-1bfe6ef64a1b",
+  "title": "PATCH-16735652",
+  "price": 2892.87,
+  "stock": 1
+  # "createdAt": "2002-02-28T15:00:00.000Z",
+  # "createdBy": "createdBy.9ypb8@example.com",
+  # "modifiedAt": "2019-10-11T15:00:00.000Z",
+  # "modifiedBy": "modifiedBy.9ypb8@example.org"
+}
+
+
+### Books
+# @name Books_DELETE
+DELETE {{server}}/odata/v4/catalog/Books/7102a5c9-6b04-4cf9-a617-89f57edb0956
+Content-Type: application/json
+Authorization: Basic admin:admin123
+
+
+### Orders
+# @name Orders_GET
+GET {{server}}/odata/v4/catalog/Orders
+Authorization: Basic {{username}}:{{password}}
+
+
+### Orders
+# @name Orders_GET
+GET {{server}}/odata/v4/catalog/Orders
+Authorization: Basic bob:bob123
+
+
+### Orders
+# @name Orders_POST
+POST {{server}}/odata/v4/catalog/Orders
+Content-Type: application/json
+Authorization: Basic manager:manager123
+
+{
+  "ID": "28123213-09ef-43cd-8cb5-d42b73809451",
+  "book": {
+    "ID": "b0000001-0000-0000-0000-000000000001"
+  },
+  "amount": 6,
+  "status": "status-28123213",
+  "customer": "customer-28123213",
+  "createdAt": "2017-02-27T15:00:00.000Z",
+  "createdBy": "createdBy.gqs0d@example.org",
+  "modifiedAt": "2020-02-27T15:00:00.000Z",
+  "modifiedBy": "modifiedBy.gqs0d@example.org"
+}
+
+
+### Orders
+# @name Orders_PATCH
+PATCH {{server}}/odata/v4/catalog/Orders/28123213-09ef-43cd-8cb5-d42b73809451
+Content-Type: application/json
+Authorization: Basic admin:admin123
+
+{
+  "ID": "28123213-09ef-43cd-8cb5-d42b73809451",
+  "book": {
+    "ID": "b0000001-0000-0000-0000-000000000001"
+  },
+  "amount": 96,
+  "status": "status-28123213",
+  "customer": "customer-28123213",
+  "createdAt": "2017-02-27T15:00:00.000Z",
+  "createdBy": "createdBy.gqs0d@example.org",
+  "modifiedAt": "2020-02-27T15:00:00.000Z",
+  "modifiedBy": "modifiedBy.gqs0d@example.org"
+}
+
+
+### Orders
+# @name Orders_DELETE
+DELETE {{server}}/odata/v4/catalog/Orders/o0000001-0000-0000-0000-000000000001
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### submitOrder
+# @name submitOrder_POST
+POST {{server}}/odata/v4/catalog/submitOrder
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "bookID": "b0000001-0000-0000-0000-000000000001",
+  "amount": 1
+}

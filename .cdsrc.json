@@ -1,0 +1,25 @@
+{
+  "requires": {
+    "auth": {
+      "kind": "basic",
+      "users": {
+        "alice": {
+          "password": "alice123",
+          "roles": ["customer"]
+        },
+        "bob": {
+          "password": "bob123",
+          "roles": ["customer"]
+        },
+        "manager": {
+          "password": "manager123",
+          "roles": ["manager", "customer"]
+        },
+        "admin": {
+          "password": "admin123",
+          "roles": ["admin", "manager", "customer"]
+        }
+      }
+    }
+  }
+}
